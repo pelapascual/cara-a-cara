@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Actuá la frase</title><meta name="theme-color" content="#1fbf5f">
+<meta name="description" content="Decí «Pasame la sal» como un villano y mirá cuánto te pone el jurado.">
+<meta property="og:title" content="Actuá la frase"><meta property="og:description" content="Decí «Pasame la sal» como un villano y mirá cuánto te pone el jurado.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://pelapascual.github.io/cara-a-cara/actua-la-frase/"><meta property="og:image" content="https://pelapascual.github.io/cara-a-cara/actua-la-frase/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1fbf5f;--ink:#14110f;--paper:#fbf7ec;--big:"Dela Gothic One",Impact,sans-serif;--type:"Courier Prime",Courier,monospace}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color-scheme:light;background:var(--green);color:var(--ink);font:700 17px/1.4 var(--type);min-height:100dvh;display:grid;grid-template-rows:1fr auto;overflow-x:clip}
+h1,h2,p,ul{margin:0}h1,h2{font:400 clamp(38px,11vw,72px)/1.02 var(--big);text-wrap:balance}
+section{width:100%;max-width:1000px;margin:auto;padding:20px 18px;display:grid;gap:18px}
+footer{text-align:center;padding:10px 16px 18px;font-size:16px}
+button,.btn{font:400 19px/1.15 var(--big);min-height:56px;padding:12px 22px;border:3px solid var(--ink);border-radius:6px;background:var(--ink);color:var(--paper);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:hover:not(:disabled),.btn:hover{background:#3a332d}.alt:hover:not(:disabled){background:#ece4cf}
+button:focus-visible,.btn:focus-visible,video:focus-visible{outline:4px solid var(--paper);outline-offset:3px}button:disabled{opacity:.6;cursor:default}
+.alt{background:var(--paper);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+#dare{background:var(--paper);padding:10px 14px;border-radius:6px}
+#slate{--hi:#fff}#stick,#fix{height:34px;background:repeating-linear-gradient(115deg,var(--paper) 0 34px,var(--ink) 34px 68px);border:3px solid var(--ink)}
+#stick{transform-origin:0 100%;border-radius:6px 6px 0 0}#fix{border-top:0}
+#board{background:var(--ink);color:var(--paper);padding:18px;display:grid;gap:16px;border-radius:0 0 8px 8px}
+.pickrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;border-bottom:2px solid #6b6259;padding-bottom:14px}
+.pickrow strong{display:block;font:400 clamp(23px,6.6vw,34px)/1.12 var(--big);color:var(--hi);text-wrap:balance}
+.pickrow q{quotes:none;display:block;font-size:clamp(20px,5.6vw,26px);line-height:1.2}
+.pickrow button{font:700 16px var(--type);min-height:44px;padding:6px 12px;background:none;border:2px solid var(--paper);color:var(--paper)}.pickrow button:hover:not(:disabled){background:#3a332d}
+#how{padding-left:1.1em}#how li::marker{color:var(--hi)}
+#load{height:12px;background:var(--paper);border-radius:6px;overflow:hidden}#bar{display:block;height:100%;width:0;background:var(--ink)}
+#set{justify-items:center;gap:12px;padding-block:12px}
+#stage,#clip,#still{display:block;border-radius:10px;background:var(--ink);aspect-ratio:9/16;height:min(calc(100dvh - 220px),calc((100vw - 36px)*16/9),760px);min-height:300px;width:auto;max-width:100%}
+#msg{text-align:center;min-height:1.4em}
+#cam{position:fixed;width:2px;height:2px;opacity:.01;pointer-events:none;left:0;top:0}
+#end .info{display:grid;gap:14px;align-content:center}#score{font:400 clamp(58px,17vw,104px)/1 var(--big)}#title{font:400 26px/1.15 var(--big)}
+#bars{display:grid;gap:8px}#bars div{display:grid;grid-template-columns:70px 1fr 40px;gap:10px;align-items:center}#bars b{text-align:right}
+meter{width:100%;height:18px;appearance:none;border:0;background:var(--paper);border-radius:3px;overflow:hidden}meter::-webkit-meter-inner-element,meter::-webkit-meter-bar{height:18px;border:0;border-radius:0;background:var(--paper)}meter::-webkit-meter-optimum-value{background:var(--ink)}meter::-moz-meter-bar{background:var(--ink)}
+#manual{display:grid;gap:10px;justify-items:start;background:var(--paper);padding:14px;border-radius:6px}
+#end .media{justify-self:center}#clip,#still{height:min(calc(100dvh - 60px),calc((100vw - 36px)*16/9),700px)}
+@media(min-width:800px){#home{grid-template-columns:.8fr 1fr;column-gap:56px;align-items:center}#home .intro{display:grid;gap:18px}#end{grid-template-columns:auto 1fr;column-gap:48px}}
+@media(max-width:799px){#home .intro{display:contents}#home h1{order:-3}#home .lead{order:-2}#dare{order:-2}#slate{order:-1}#home .row button{flex:1 1 100%}#clip,#still{height:min(62dvh,calc((100vw - 36px)*16/9))}#home{gap:14px;padding-top:14px}#board{padding:14px;gap:12px}}
+</style></head><body><main style="display:grid">
+<section id="home">
+  <div class="intro">
+    <h1>Actuá la frase</h1>
+    <p class="lead">Decí algo común como si estuvieras en una película. El jurado mide tu voz, tu ritmo y tu cara.</p>
+    <p id="dare" hidden></p>
+    <div class="row"><button id="film">Filmar mi escena</button><button id="nocam" class="alt">Actuar sin cámara</button></div>
+    <div id="load" hidden><span id="bar"></span></div>
+    <p id="info" role="status">Todo pasa en tu dispositivo: tu video y tu voz no se suben a ningún lado.</p>
+  </div>
+  <div id="slate"><div id="stick"></div><div id="fix"></div><div id="board">
+    <div class="pickrow"><div>Hacé de<strong id="role"></strong></div><button id="newrole" aria-label="Cambiar el papel">Cambiar</button></div>
+    <div class="pickrow"><div>Decí<q id="phrase"></q></div><button id="newphrase" aria-label="Cambiar la frase">Cambiar</button></div>
+    <ul id="how"></ul>
+  </div></div>
+</section>
+<section id="set" hidden>
+  <canvas id="stage" role="img" aria-label="Tu escena en vivo, con el vestuario y la frase"></canvas>
+  <p id="msg" role="status"></p>
+  <div class="row"><button id="action">¡Acción!</button><button id="exit" class="alt">Salir</button></div>
+</section>
+<section id="end" hidden>
+  <div class="media"><video id="clip" controls playsinline loop></video><img id="still" alt="Tu resultado" hidden></div>
+  <div class="info">
+    <div><p id="score"></p><p id="title"></p></div>
+    <p id="line"></p><div id="bars"></div><p id="notes"></p>
+    <div class="row"><button id="share">Compartir mi video</button><a id="save" class="btn alt">Guardar el video</a><button id="retake" class="alt">Otra toma</button><button id="next" class="alt">Otra escena</button></div>
+    <div id="manual" hidden><p>Guardá el video y sumalo al mensaje.</p><a id="wa" class="btn" target="_blank" rel="noopener">Mandar por WhatsApp</a></div>
+  </div>
+</section>
+<video id="cam" playsinline muted aria-hidden="true" tabindex="-1"></video>
+</main><footer>BY PELA PASCUAL</footer><script type="module" src="game.js"></script></body></html>

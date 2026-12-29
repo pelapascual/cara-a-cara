@@ -36,3 +36,11 @@ En `no-te-rias/`: aparecen pavadas y la cámara te elimina si sonreís. Se juega
 - `gags.js`: las pavadas (fotos de `fotos/` animadas, dibujos propios y tu cara deformada). Para sumar una, agregala ahí.
 - `cara.js`: cómo se decide que te reíste (se compara con tu cara seria del comienzo). `deforma.js`: animación de fotos y cara. `sonido.js`: voces del navegador y efectos sintetizados.
 - `compartir.js`: la imagen y el desafío. El link `?reto=23.4&con=camello&s=77` muestra los segundos a superar y repite el mismo orden.
+
+## Actuá la frase
+
+En `actua-la-frase/`: te toca decir algo común con el estilo de un personaje y el jurado puntúa voz, ritmo y cara. Al final queda un video para compartir. Se juega en https://pelapascual.github.io/cara-a-cara/actua-la-frase/
+
+- `roles.js`: las frases, los papeles y qué se le pide a cada uno. `judge.js`: el puntaje. `voice.js`: cómo se mide la voz.
+- `props.js`: el vestuario. `stage.js`: lo que se ve en el video. `sound.js`: música y efectos, hechos con código.
+- El link `?e=villano.sal&reto=72` abre la misma escena con un puntaje a superar. No se verifica que la persona diga la frase exacta.
