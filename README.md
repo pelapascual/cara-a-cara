@@ -7,6 +7,7 @@ Se juega en https://pelapascual.github.io/cara-a-cara/
 - `index.html` y `game.js`: pantallas, cámara y rondas.
 - `faces.js`: los personajes y sus gestos. Para sumar uno, agregalo en `SKINS` y en `FACES`.
 - `score.js`: cómo se mide el parecido.
+- `share.js`: la imagen del resultado y la invitación. El link `?reto=72` muestra el puntaje a superar.
 - `vision/`: MediaPipe Face Landmarker (Google, licencia Apache 2.0).
 
 La cara se analiza en el dispositivo; no se envía a ningún servidor. No hace falta compilar nada. Para probarlo en tu compu: `python3 -m http.server`.

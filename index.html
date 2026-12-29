@@ -53,6 +53,9 @@ video{transform:scaleX(-1)}
 #res{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
 #pts{font-size:66px;min-width:1.65em;color:var(--sun);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-align:center}
 #verdict{font-size:21px}#hint{font-size:15px}
+#dare{font-size:24px;color:var(--sun)}
+button.alt{background:var(--cream)}button:disabled{opacity:.6}a.btn{text-decoration:none}
+#acts,#manual{display:grid;gap:14px;justify-items:center}#manual img{width:150px;border-radius:8px;display:block}
 /* final */
 #end{justify-items:center;text-align:center}
 #end h2{font-size:clamp(30px,8vw,46px)}
@@ -62,7 +65,7 @@ video{transform:scaleX(-1)}
 .row b{font:400 32px "Lilita One",Rubik,sans-serif}
 @media(min-width:760px){#duo{grid-template:minmax(0,1fr)/1fr 1fr}#play{max-height:700px}
 #home{grid-template-columns:1fr 1.05fr;text-align:left;justify-items:start;align-items:center;column-gap:44px}#wall{grid-row:1/9;grid-column:2;width:100%}
-#home .soft{padding-left:0}#end{align-content:center;grid-template-columns:auto 1fr;text-align:left;justify-items:start;align-items:center;column-gap:60px}#total{align-self:end}#quit{align-self:start;padding-left:0}#strip{grid-row:1/5;width:370px}}
+#home .soft{padding-left:0}#end{align-content:center;grid-template-columns:auto 1fr;text-align:left;justify-items:start;align-items:center;column-gap:60px}#total{align-self:end}#acts{align-self:start;justify-items:start}#manual{justify-items:start}#quit{padding-left:0}#strip{grid-row:1/4;width:370px}}
 @media(max-width:370px){#res{grid-template-columns:auto minmax(0,1fr)}#res button{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){#flash.go{animation:none}}
 </style></head><body><main>
@@ -71,6 +74,7 @@ video{transform:scaleX(-1)}
   <h1>Cara a cara</h1>
   <div id="wall"></div>
   <p class="note">Aparece una cara, la imitás y te digo cuánto se parece. Son 5 rondas.</p>
+  <p id="dare" class="big" hidden></p>
   <fieldset id="sets"><legend>¿A quién imitás?</legend>
     <label><input type="radio" name="set" id="s1" value="cine" checked><span>Cine</span></label><label><input type="radio" name="set" id="s2" value="barrio"><span>Barrio</span></label><label><input type="radio" name="set" id="s3" value="todo"><span>Todos</span></label></fieldset>
   <button id="go">Jugar con la cámara</button>
@@ -98,7 +102,11 @@ video{transform:scaleX(-1)}
   <div id="strip"></div>
   <h2 id="total"></h2>
   <p id="record"></p>
-  <button id="again">Jugar otra vez</button>
-  <button id="quit" class="soft">Volver al inicio</button>
+  <div id="acts">
+    <button id="share">Compartir y desafiar</button>
+    <div id="manual" hidden><img id="shotimg" alt="Imagen con tu resultado"><p id="manualmsg" class="note">Guardá la imagen (mantenela apretada, o clic derecho) y sumala al mensaje.</p><a id="wa" class="btn" target="_blank" rel="noopener">Invitar por WhatsApp</a></div>
+    <button id="again" class="alt">Jugar otra vez</button>
+    <button id="quit" class="soft">Volver al inicio</button>
+  </div>
 </section>
 </main><script type="module" src="game.js"></script></body></html>

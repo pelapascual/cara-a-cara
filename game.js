@@ -1,4 +1,5 @@
 import { FACES, NEUTRAL, drawFace } from './faces.js';
+import { challenge, invite, resultImage } from './share.js';
 import { KEYS, measure, normalize, compare } from './score.js';
 
 const $ = id => document.getElementById(id), show = (id, on = true) => { $(id).hidden = !on; };
@@ -8,6 +9,8 @@ let stream, base, rounds, current, live = false, playing = 0;
 
 $('wall').innerHTML = ['dracula', 'guino', 'charlot', 'sorpresa', 'frank', 'beso', 'bruja', 'grito', 'payaso']
   .map(id => FACES.find(f => f.id === id)).map(f => `<div>${drawFace(f.p, f.who)}</div>`).join('');
+
+if (challenge !== null) { $('dare').textContent = `Te desafiaron: superá ${challenge} de 100`; show('dare'); }
 
 /* ---------- detector: se baja apenas abrís la página ---------- */
 const TOTAL = 14.6e6; let got = 0;
@@ -212,7 +215,31 @@ function finish() {
   $('total').textContent = `${avg} de 100. ${verdict(avg)}`;
   let best = 0; try { best = +localStorage.getItem('caraacara-record') || 0; if (avg > best) localStorage.setItem('caraacara-record', avg); } catch {}
   $('record').textContent = avg > best ? (best ? `¡Récord nuevo! El anterior era ${best}.` : 'Ese es tu récord para superar.') : `Tu récord es ${best}.`;
-  scrollTo(0, 0);
+  if (challenge !== null) $('record').textContent = (avg > challenge ? `¡Ganaste el desafío! Era ${challenge}. ` : avg === challenge ? '¡Empataron el desafío! ' : `El desafío era ${challenge}. Te ganaron por ${challenge - avg}. `) + $('record').textContent;
+  prepareShare(avg); scrollTo(0, 0);
 }
+
+/* ---------- compartir ---------- */
+let shot, shotUrl; // la imagen se arma antes del toque: el navegador solo deja compartir en el momento del clic
+async function prepareShare(avg) {
+  const mine = rounds; shot = null; show('manual', false); $('share').disabled = true;
+  $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(invite(avg));
+  let file = null; try { file = await resultImage(mine, avg, verdict(avg)); } catch (e) { console.error(e); }
+  if (rounds !== mine) return;
+  shot = { file, text: invite(avg) }; $('share').disabled = false;
+}
+function shareByHand() {
+  if (shotUrl) URL.revokeObjectURL(shotUrl);
+  $('shotimg').hidden = $('manualmsg').hidden = !shot.file;
+  if (shot.file) $('shotimg').src = shotUrl = URL.createObjectURL(shot.file);
+  show('manual'); $('manual').scrollIntoView({ block: 'nearest' });
+}
+$('share').onclick = async () => {
+  const data = shot.file ? { files: [shot.file], text: shot.text } : { text: shot.text };
+  try {
+    if (!navigator.canShare?.(data)) return shareByHand();
+    await navigator.share(data);
+  } catch (e) { if (e.name !== 'AbortError') { console.warn(e); shareByHand(); } }
+};
 $('again').onclick = () => start(live);
 $('quit').onclick = () => home('Tu cara no se guarda ni se manda a ningún lado: se analiza acá, en tu dispositivo.');
