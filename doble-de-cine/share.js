@@ -19,7 +19,8 @@ export async function poster(pts, c, skin, photo) {
   fit('Doble de cine', 68, 46, 900, '"Bowlby One", sans-serif', '#fff2d8');
   fit(c.name, 1358, 88, 960, '"Bowlby One", sans-serif', '#ffe08a');
   fit('¿Y vos quién sos?', 1458, 46, 900, '"Bowlby One", sans-serif', '#fff2d8');
-  fit(LINK.replace('https://', '').replace(/\/$/, ''), 1540, 36, 980, 'Figtree, sans-serif', '#fff2d8');
+  fit(LINK.replace('https://', '').replace(/\/$/, ''), 1526, 36, 980, 'Figtree, sans-serif', '#fff2d8');
+  fit('BY PELA PASCUAL', 1582, 28, 900, '"Bowlby One", sans-serif', '#ffe08a');
   const blob = await new Promise(ok => o.toBlob(ok, 'image/jpeg', .9));
   return new File([blob], 'doble-de-cine.jpg', { type: 'image/jpeg' });
 }
