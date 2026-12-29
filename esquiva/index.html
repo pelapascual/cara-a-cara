@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Esquivá con la cara</title>
+<meta name="description" content="Mové la cabeza para esquivar ojotazos y abrí la boca para comer empanadas. Se juega con la cámara.">
+<meta property="og:title" content="Esquivá con la cara"><meta property="og:description" content="Mové la cabeza para esquivar ojotazos y abrí la boca para comer empanadas.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://pelapascual.github.io/cara-a-cara/esquiva/">
+<meta property="og:image" content="https://pelapascual.github.io/cara-a-cara/esquiva/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d4a70">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Asap:wght@500;700&family=Chango&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22162b;--navy:#1d4a70;--cream:#fff2d8;--sun:#ffd23f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--navy);color:#fff;font:500 16px/1.45 Asap,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Chango,"Arial Black",sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}p{margin:0}
+#box{position:relative;height:100dvh;width:min(100%,75dvh);margin:auto;overflow:hidden;background:#2c74a8}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+button,.btn{font:400 19px/1.15 Chango,"Arial Black",sans-serif;min-height:56px;padding:12px 24px;border:0;border-radius:16px;background:var(--sun);color:var(--ink);box-shadow:0 5px 0 var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+button:active,.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}button:focus-visible,.btn:focus-visible,a:focus-visible{outline:4px solid #fff;outline-offset:3px}button:disabled{opacity:.6}
+.alt{background:var(--cream)}
+.soft{background:none;color:#fff;box-shadow:none;font:500 16px Asap,sans-serif;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:8px 12px}
+#home{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;text-align:center;pointer-events:none}
+#home>*{pointer-events:auto}
+#home h1{font-size:clamp(40px,min(12.5vw,9dvh),74px);padding:18px 14px 0;color:var(--sun);-webkit-text-stroke:.2em var(--ink);paint-order:stroke fill;transform:rotate(-3deg)}
+#dare{display:inline-block;margin-top:14px;background:#ff5470;color:var(--ink);font-weight:700;font-size:18px;padding:8px 16px;border-radius:12px}
+.card{background:var(--ink);padding:18px 18px 12px;display:grid;gap:12px;justify-items:center}
+.card p{max-width:40ch}.lead{font-size:18px}#info{font-size:14px;color:#d9cfe2}
+#load{width:min(100%,300px);height:10px;border-radius:9px;background:#4a3a56;overflow:hidden}#load i{display:block;height:100%;width:0;background:var(--sun)}
+.by{font-weight:700;font-size:14px;letter-spacing:.08em}
+#msg{position:absolute;left:14px;right:14px;top:42%;margin:auto;width:fit-content;background:var(--ink);padding:10px 16px;border-radius:12px;font-weight:700;font-size:18px;text-align:center;pointer-events:none}
+#bar{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;pointer-events:none}#bar button{pointer-events:auto;text-shadow:0 0 4px var(--ink),0 0 4px var(--ink)}
+#pause{position:absolute;inset:0;background:#22162bcc;display:grid;place-content:center;justify-items:center;gap:18px}
+#end{position:absolute;inset:0;overflow:auto;background:var(--navy);padding:18px 16px 12px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+#end>*{flex:none}
+#score{font-size:clamp(38px,11vw,60px);color:var(--sun)}#title{font-weight:700;font-size:20px}#versus{font-weight:700;font-size:18px;background:var(--ink);padding:8px 14px;border-radius:12px}
+#pic{width:min(100%,38dvh,340px);height:auto;border-radius:10px;border:5px solid #fff}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.check input{width:22px;height:22px;accent-color:var(--sun)}
+#manual{display:grid;gap:12px;justify-items:center}#manual p{max-width:40ch}
+</style></head><body><main id="box">
+<canvas id="stage" role="img" aria-label="El juego: tu cara esquiva lo que cae y come empanadas"></canvas>
+
+<section id="home">
+  <div><h1>Esquivá con la cara</h1><p id="dare" hidden></p></div>
+  <div class="card">
+    <p class="lead">Mové la cabeza para esquivar. Abrí la boca para comer empanadas.</p>
+    <button id="go" class="start">Jugar con mi cara</button>
+    <div id="load" hidden><i></i></div>
+    <button id="finger" class="start soft">Jugar con el dedo, sin cámara</button>
+    <p id="info" role="status">La cámara se usa solo acá, en tu dispositivo. No se sube nada.</p>
+    <p class="by">BY PELA PASCUAL</p>
+  </div>
+</section>
+
+<p id="msg" role="status" hidden></p>
+<div id="bar" hidden><button id="quit" class="soft">Salir</button><button id="mute" class="soft"></button></div>
+<div id="pause" hidden><h2>Pausa</h2><button id="resume">Seguir jugando</button></div>
+
+<section id="end" hidden>
+  <h2 id="score"></h2><p id="title"></p><p id="versus" hidden></p><p id="sum"></p>
+  <img id="pic" alt="Imagen con tu puntaje para compartir">
+  <div class="row"><button id="share">Desafiar por WhatsApp</button><button id="again" class="start alt">Otra vez</button></div>
+  <div id="manual" hidden><p>Guardá la imagen (mantenela apretada, o clic derecho) y sumala al mensaje.</p><a id="wa" class="btn alt" target="_blank" rel="noopener">Abrir WhatsApp</a></div>
+  <label class="check" id="facerow"><input id="withface" type="checkbox" checked> Incluir mis caras en la imagen</label>
+  <button id="back" class="soft">Volver al inicio</button>
+  <p class="by">BY PELA PASCUAL</p>
+</section>
+</main><script type="module" src="game.js"></script></body></html>
