@@ -64,6 +64,12 @@ function gaps(t, p) {
   }
   return g;
 }
+// Arma el gesto a imitar a partir de una foto con una cara. Da null si está demasiado seria.
+export function targetFrom(raw) {
+  const p = flip(normalize(raw, null)); // las fotos se muestran como son, no en espejo
+  for (const k of KEYS) if (Math.abs(p[k]) < (/look|wide/.test(k) ? .55 : .3)) p[k] = 0;
+  return sum(gaps(p, NEUTRAL)) < .45 ? null : p;
+}
 const sum = g => KEYS.reduce((a, k) => a + g[k], 0);
 
 const HINTS = {

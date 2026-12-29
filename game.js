@@ -1,14 +1,20 @@
 import { FACES, NEUTRAL, drawFace } from './faces.js';
 import { challenge, invite, resultImage } from './share.js';
-import { KEYS, measure, normalize, compare } from './score.js';
+import { PHOTOS } from './photos.js';
+import { KEYS, measure, normalize, compare, targetFrom } from './score.js';
 
 const $ = id => document.getElementById(id), show = (id, on = true) => { $(id).hidden = !on; };
-const ROUNDS = 5, SECONDS = 6, SHOT_WINDOW = 1500; // la foto es el mejor cuadro del último segundo y medio
+const SECONDS = 6, SHOT_WINDOW = 1500; // la foto es el mejor cuadro del último segundo y medio
 const bar = $('bar').firstElementChild, video = $('cam');
+let busy = false, mine = []; // las fotos que elige cada uno: quedan solo en su dispositivo
 let stream, base, rounds, current, live = false, playing = 0;
 
-$('wall').innerHTML = ['dracula', 'guino', 'charlot', 'sorpresa', 'frank', 'beso', 'bruja', 'grito', 'payaso']
-  .map(id => FACES.find(f => f.id === id)).map(f => `<div>${drawFace(f.p, f.who)}</div>`).join('');
+const ALL = [...FACES, ...PHOTOS];
+const picture = (f, label = '') => f.img ? `<img src="${f.img}" alt="${label}">` : drawFace(f.p, f.who, label);
+$('credits').innerHTML = PHOTOS.map(f => `<li></li>`).join('');
+[...$('credits').children].forEach((li, i) => { const a = document.createElement('a'); a.href = PHOTOS[i].src; a.target = '_blank'; a.rel = 'noopener'; a.textContent = PHOTOS[i].by; li.append(PHOTOS[i].name + ': ', a); });
+$('wall').innerHTML = ['dracula', 'guino', 'tigre', 'buho', 'frank', 'beso', 'bruja', 'perrorisa', 'payaso']
+  .map(id => ALL.find(f => f.id === id)).map(f => `<div>${picture(f)}</div>`).join('');
 
 if (challenge !== null) { $('dare').textContent = `Te desafiaron: superá ${challenge} de 100`; show('dare'); }
 
@@ -55,6 +61,41 @@ async function ready() {
   finally { show('load', false); }
 }
 
+/* ---------- fotos propias para imitar ---------- */
+document.querySelectorAll('[name=set]').forEach(r => r.onchange = () => show('mine', r.value === 'mias'));
+async function toCanvas(file, max) {
+  const img = new Image(), url = URL.createObjectURL(file);
+  try {
+    img.src = url; await img.decode();
+    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+    c.width = img.naturalWidth * k; c.height = img.naturalHeight * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c;
+  } finally { URL.revokeObjectURL(url); }
+}
+$('pickmine').onchange = async e => {
+  const files = [...e.target.files]; e.target.value = ''; if (!files.length || busy) return;
+  busy = true; $('go').disabled = $('photo').disabled = true; $('minemsg').textContent = 'Mirando las fotos…';
+  const good = []; let none = 0, flat = 0;
+  try {
+    const d = await ready(); await d.setOptions({ runningMode: 'IMAGE' });
+    for (const file of files) {
+      if (good.length === 5) break;
+      try {
+        const c = await toCanvas(file, 1000), res = d.detect(c), raw = measure(res, c.width / c.height);
+        if (!raw) { none++; continue; }
+        const p = targetFrom(raw); if (!p) { flat++; continue; }
+        const xs = res.faceLandmarks[0].map(q => q.x * c.width), ys = res.faceLandmarks[0].map(q => q.y * c.height), mid = a => (Math.min(...a) + Math.max(...a)) / 2;
+        const s = Math.min(c.width, c.height, 1.7 * Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)));
+        const at = (m, len) => Math.max(0, Math.min(len - s, m - s / 2)), o = document.createElement('canvas'); o.width = o.height = 640;
+        o.getContext('2d').drawImage(c, at(mid(xs), c.width), at(mid(ys), c.height), s, s, 0, 0, 640, 640);
+        good.push({ id: 'mia', set: 'mias', name: 'Copiá esta cara', p, img: o.toDataURL('image/jpeg', .85) });
+      } catch (err) { console.warn(err); none++; }
+    }
+    if (good.length) mine = good;
+    $('minemsg').textContent = [good.length ? `${good.length === 1 ? 'Lista 1 foto' : `Listas ${good.length} fotos`}. ¡A jugar!` : '', none ? `En ${none} no encontré una cara.` : '', flat ? `En ${flat} la cara está muy seria para imitar.` : ''].filter(Boolean).join(' ');
+  } catch (err) { console.error(err); $('minemsg').textContent = 'No pude cargar el juego. Revisá la conexión y probá de nuevo.'; }
+  finally { busy = false; $('go').disabled = $('photo').disabled = false; }
+};
+
 /* ---------- sonido ---------- */
 let audio;
 function beep(freq, ms = 90, delay = 0) {
@@ -72,9 +113,11 @@ function home(text) {
   stopCamera(); playing++; show('home'); show('play', false); show('end', false);
   if (text) $('info').textContent = text;
 }
-let busy = false;
 async function start(useCamera) {
-  if (busy) return; busy = true;
+  if (busy) return;
+  const set = document.querySelector('[name=set]:checked').value;
+  if (set === 'mias' && !mine.length) { $('minemsg').textContent = 'Primero elegí al menos una foto con una cara.'; return; }
+  busy = true;
   $('go').disabled = $('photo').disabled = $('again').disabled = true;
   const run = ++playing;
   beep(1, 1); live = useCamera; base = null;
@@ -93,9 +136,8 @@ async function start(useCamera) {
     let d;
     try { d = await ready(); await d.setOptions({ runningMode: live ? 'VIDEO' : 'IMAGE' }); }
     catch (e) { console.error(e); return home('No pude cargar el juego. Revisá la conexión y probá de nuevo.'); }
-    const set = document.querySelector('[name=set]:checked').value;
-    const pick = (lvl, k) => FACES.filter(f => f.lvl === lvl && (set === 'todo' || f.set === set)).sort(() => Math.random() - .5).slice(0, k);
-    rounds = [...pick(1, 2), ...pick(2, 2), ...pick(3, 1)].map(face => ({ face }));
+    const pick = (lvl, k) => ALL.filter(f => f.lvl === lvl && (set === 'todo' || f.set === set)).sort(() => Math.random() - .5).slice(0, k);
+    rounds = (set === 'mias' ? mine : [...pick(1, 2), ...pick(2, 2), ...pick(3, 1)]).map(face => ({ face }));
     current = 0; show('home', false); show('end', false); show('play'); show('live', live);
     if (live && !await calibrate(d, run)) return;
     playRound(d, run);
@@ -152,8 +194,9 @@ let current_;
 
 async function playRound(d, run) {
   current_ = rounds[current]; const f = current_.face;
-  $('name').textContent = f.name; $('round').textContent = `Ronda ${current + 1} de ${ROUNDS}`;
-  $('target').innerHTML = drawFace(f.p, f.who, f.name);
+  $('name').textContent = f.name; $('round').textContent = `Ronda ${current + 1} de ${rounds.length}`;
+  $('target').innerHTML = picture(f, f.by || !f.img ? f.name : 'Tu foto');
+  if (f.by) { const c = document.createElement('small'); c.textContent = `Foto: ${f.by}, CC BY 2.0`; $('target').append(c); }
   bar.style.transform = 'scaleX(0)'; $('count').textContent = ''; say('');
   show('still', false); show('res', false); show('meter', live); show('shot', !live);
   if (!live) { $('shotmsg').textContent = 'Copiá la cara y sacate la foto'; return; }
@@ -174,16 +217,13 @@ async function playRound(d, run) {
 /* ---------- con fotos ---------- */
 $('file').onchange = async e => {
   const file = e.target.files[0]; e.target.value = ''; if (!file) return;
-  const run = playing, img = new Image(), url = URL.createObjectURL(file); $('shotmsg').textContent = 'Mirando la foto…';
+  const run = playing; $('shotmsg').textContent = 'Mirando la foto…';
   try {
-    img.src = url; await img.decode();
-    const k = Math.min(1, 960 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
-    c.width = img.naturalWidth * k; c.height = img.naturalHeight * k; c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    const c = await toCanvas(file, 960);
     const raw = measure((await detector).detect(c), c.width / c.height); if (run !== playing) return;
     if (!raw) { $('shotmsg').textContent = 'No encontré tu cara en la foto. Probá más cerca y con luz de frente'; return; }
     Object.assign(current_, compare(current_.face.p, normalize(raw, null))); snap(c, c.width, c.height); show('shot', false); reveal(run);
   } catch (err) { console.error(err); $('shotmsg').textContent = 'No pude abrir esa foto. Probá con otra'; }
-  finally { URL.revokeObjectURL(url); }
 };
 
 /* ---------- puntaje ---------- */
@@ -194,7 +234,7 @@ function reveal(run) {
   still.width = r.canvas.width; still.height = r.canvas.height; still.getContext('2d').drawImage(r.canvas, 0, 0); show('still');
   $('flash').classList.remove('go'); void $('flash').offsetWidth; $('flash').classList.add('go');
   show('meter', false); show('res'); $('verdict').textContent = '¡Foto!'; $('hint').textContent = '';
-  $('next').textContent = current + 1 < ROUNDS ? 'Seguir' : 'Ver tira'; $('next').style.visibility = 'hidden';
+  $('next').textContent = current + 1 < rounds.length ? 'Seguir' : 'Ver tira'; $('next').style.visibility = 'hidden';
   const t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion:reduce)').matches ? 1 : 900;
   const step = () => {
     if (run !== playing) return;
@@ -205,12 +245,12 @@ function reveal(run) {
   };
   step();
 }
-$('next').onclick = async () => { if (++current < ROUNDS) playRound(await detector, playing); else finish(); };
+$('next').onclick = async () => { if (++current < rounds.length) playRound(await detector, playing); else finish(); };
 
 function finish() {
   stopCamera(); show('play', false); show('end');
-  const avg = Math.round(rounds.reduce((a, r) => a + r.score, 0) / ROUNDS);
-  $('strip').innerHTML = rounds.map(r => `<div class="row"><div>${drawFace(r.face.p, r.face.who, r.face.name)}</div><div></div><b>${r.score}</b></div>`).join('');
+  const avg = Math.round(rounds.reduce((a, r) => a + r.score, 0) / rounds.length);
+  $('strip').innerHTML = rounds.map(r => `<div class="row"><div>${picture(r.face)}</div><div></div><b>${r.score}</b></div>`).join('');
   [...$('strip').children].forEach((row, i) => row.children[1].append(rounds[i].canvas));
   $('total').textContent = `${avg} de 100. ${verdict(avg)}`;
   let best = 0; try { best = +localStorage.getItem('caraacara-record') || 0; if (avg > best) localStorage.setItem('caraacara-record', avg); } catch {}
