@@ -20,3 +20,11 @@ Otro juego, en `doble-de-cine/`: te sacás una foto y te convierte en el persona
 - `characters.js`: los personajes (dominio público y papeles inventados, con dibujos propios) y los rasgos de cada uno. Al sumar o cambiar uno hay que darle también su media y desvío en `norm.js`.
 - `draw.js`: arma el dibujo con los puntos de la cara. `match.js`: mide el parecido. `share.js`: el afiche para compartir.
 - `detector.js`: usa los mismos archivos de `vision/` que Cara a cara.
+
+## ¿Quién es más…?
+
+Juego para juntadas, en `quien-es-mas/`: sacan una foto grupal, aparece una pregunta y una ruleta elige al culpable. Se juega en https://pelapascual.github.io/cara-a-cara/quien-es-mas/
+
+- `cards.js`: las preguntas, las condenas y el sorteo. El azar es parejo; la cara solo se usa para saber dónde está cada persona. Las preguntas completan «¿Quién es más de…?».
+- `find.js`: busca todas las caras de la foto. `detector.js` usa los mismos archivos de `vision/`.
+- `share.js`: la imagen de cada culpable y el prontuario final. `lineup.js`: el dibujo de la portada.

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Quién es más…?</title>
+<meta name="description" content="Saquen una foto grupal y dejen que el azar elija al culpable de cada pregunta. Juego para juntadas.">
+<meta property="og:title" content="¿Quién es más…?"><meta property="og:description" content="Una foto grupal, preguntas picantes y un culpable elegido al azar.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1f35d6;--deep:#1525a0;--red:#ff2e3e;--ink:#11152e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:grid;grid-template-rows:1fr auto;color-scheme:light;background:var(--blue);color:#fff;font:500 17px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}p{margin:0}
+main{display:grid}
+section{width:100%;max-width:1120px;margin:auto;padding:16px;display:grid;gap:16px;justify-items:center;text-align:center}
+.side{display:grid;gap:14px;justify-items:center;width:100%}
+button,.btn{position:relative;font:400 21px/1.2 Anton,Impact,sans-serif;min-height:56px;padding:12px 24px;border:0;border-radius:6px;background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button:active,.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible,.btn:focus-within,.btn:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.main{background:var(--red);color:var(--ink)}button:disabled,.off{opacity:.55;pointer-events:none}
+.soft{background:none;color:#fff;box-shadow:none;font:500 16px Archivo,sans-serif;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:8px}
+.btn input{position:absolute;opacity:0;width:1px;height:1px}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.note{max-width:44ch;font-size:16px}
+#load{width:min(100%,300px);height:10px;background:var(--deep)}#load i{display:block;height:100%;width:0;background:#fff}
+.frame{position:relative;overflow:hidden;background:var(--ink);border:8px solid #fff;box-shadow:0 8px 0 var(--deep);width:min(100%,calc(var(--max,50dvh)*var(--ar,1.33)));aspect-ratio:var(--ar,1.33)}
+.frame svg,.frame video,.pan,.pan canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
+.frame video{object-fit:cover;transform:scaleX(-1)}
+.pan{transform-origin:0 0;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
+.spot{position:absolute;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);border:4px solid #fff;box-shadow:0 0 0 200vmax rgb(12 16 50/.66);pointer-events:none;transition:left .06s,top .06s}
+#stage .caught{box-shadow:0 0 0 200vmax rgb(12 16 50/.45);transition:left .5s cubic-bezier(.2,.8,.3,1),top .5s cubic-bezier(.2,.8,.3,1),width .5s cubic-bezier(.2,.8,.3,1)}
+#home .spot{width:23%;transition:left .25s,top .25s}
+#home h1{font-size:clamp(52px,15vw,104px)}
+#count{position:absolute;inset:0;display:grid;place-content:center;font:140px Anton,sans-serif;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;pointer-events:none}
+#faces{touch-action:manipulation;cursor:crosshair}
+#faces .hit{position:absolute;min-height:0;padding:0;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:none;border:4px solid #fff;box-shadow:0 0 0 3px var(--red),inset 0 0 0 2px var(--red);min-width:26px}
+#q{font-size:clamp(30px,8.4vw,54px);max-width:17em}
+#stamp{position:absolute;left:50%;bottom:4%;translate:-50%;transform:rotate(-7deg);background:var(--red);color:#fff;border:4px solid #fff;outline:6px solid var(--red);font:clamp(28px,8vw,50px)/1.25 Anton,sans-serif;padding:0 .35em;animation:slam .3s cubic-bezier(.2,1.6,.5,1)}
+@keyframes slam{from{transform:rotate(-24deg) scale(3);opacity:0}}
+#verdict{background:#fff;color:var(--ink);padding:12px 18px;width:min(100%,560px);display:grid;gap:4px}
+#verdict b{font-weight:800}
+form{display:grid;gap:8px;width:min(100%,460px);text-align:left}form div{display:flex;gap:8px}
+input[type=text]{flex:1;font:500 17px Archivo,sans-serif;min-height:52px;padding:8px 12px;border:0;border-radius:6px;color:var(--ink);background:#fff}input[type=text]:focus-visible{outline:4px solid var(--red)}
+form button{font-size:18px;min-height:52px;padding:8px 18px}
+#final{width:min(100%,420px);display:block;border:6px solid #fff;background:#fff}
+footer{text-align:center;padding:12px 16px 18px;font:18px Anton,Impact,sans-serif}
+@media(min-width:800px){
+#home,#play,#end{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:48px;text-align:left;align-items:center}
+#home .side,#play .side,#end .side{justify-items:start}#home .row,#play .row,#end .row{justify-content:flex-start}.side .soft{padding-left:0}
+.frame{--max:74dvh}#home .frame{order:0}#end{align-items:start}#end .side{position:sticky;top:24px}#final{justify-self:center}}
+@media(max-width:799px){#play{margin-top:0}#home h1{order:-1}#home .frame{--max:38dvh}}
+@media(prefers-reduced-motion:reduce){.pan,.spot,#home .spot,#stage .caught{transition:none}#stamp{animation:none}}
+</style></head><body><main>
+
+<section id="home">
+  <div class="frame" id="wall" style="--ar:1.083"></div>
+  <div class="side">
+    <h1>¿Quién es más…?</h1>
+    <p class="note">Saquen una foto del grupo. Aparecen preguntas picantes y la ruleta elige al culpable.</p>
+    <div class="row"><label class="btn main" id="native">Sacar la foto<input id="shotfile" type="file" accept="image/*" capture="environment"></label><button class="main" id="webcam" hidden>Sacar la foto</button><label class="btn" id="pickbtn">Elegir una foto<input id="file" type="file" accept="image/*"></label></div>
+    <div id="load" hidden><i></i></div>
+    <p class="note" id="info" role="status">Es puro azar: el juego no lee nada en las caras. La foto no sale de tu dispositivo, salvo que la compartas.</p>
+  </div>
+</section>
+
+<section id="shoot" hidden>
+  <h2>Júntense, que entren todos</h2>
+  <div class="frame" id="live"><video id="cam" playsinline muted></video><span id="count" aria-hidden="true"></span></div>
+  <div class="row"><button id="snap" class="main">Foto en 5 segundos</button><button id="back" class="soft">Volver</button></div>
+</section>
+
+<section id="check" hidden>
+  <h2 id="total" role="status"></h2>
+  <div class="frame" id="faces"></div>
+  <p class="note">Toquen un círculo para sacarlo. Si falta alguien, toquen su cara para sumarlo.</p>
+  <div class="row"><button id="begin" class="main">Empezar</button><button class="soft other">Otra foto</button></div>
+</section>
+
+<section id="play" hidden>
+  <div class="frame" id="stage"></div>
+  <div class="side">
+    <p id="turn"></p>
+    <h2 id="q" aria-live="polite"></h2>
+    <div class="row" id="ask"><button id="spin" class="main">Buscar al culpable</button><button id="skip" class="soft">Otra pregunta</button><button id="own" class="soft">Escribir una nuestra</button></div>
+    <form id="ownform" hidden><label for="owntext">¿Quién es más de…</label><div><input id="owntext" type="text" maxlength="70" placeholder="quemar las tostadas" autocomplete="off"><button>Usar</button></div></form>
+    <div id="verdict" role="status" hidden><p id="why"></p><p id="pen"></p></div>
+    <div class="row" id="after" hidden><button id="next" class="main">Siguiente</button><button id="shareone">Compartir</button><button id="appeal" class="soft">Apelar</button></div>
+    <div class="row manual" hidden><a class="btn dl" download>Bajar la imagen</a><a class="btn wa" target="_blank" rel="noopener">Mandar por WhatsApp</a></div>
+    <button id="mute" class="soft" aria-pressed="false">Sacar el sonido</button>
+  </div>
+</section>
+
+<section id="end" hidden>
+  <img id="final" alt="">
+  <div class="side">
+    <h2 id="endtitle" style="font-size:clamp(34px,9vw,60px)">Caso cerrado</h2>
+    <p id="worst" class="note"></p>
+    <div class="row"><button id="shareall" class="main">Compartir el prontuario</button><button id="more">Otra ronda</button></div>
+    <div class="row manual" hidden><a class="btn dl" download>Bajar la imagen</a><a class="btn wa" target="_blank" rel="noopener">Mandar por WhatsApp</a></div>
+    <button class="soft other">Jugar con otra foto</button>
+  </div>
+</section>
+</main><footer>BY PELA PASCUAL</footer><script type="module" src="game.js"></script></body></html>

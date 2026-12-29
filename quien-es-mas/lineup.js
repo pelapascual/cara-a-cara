@@ -1,0 +1,20 @@
+// La rueda de reconocimiento de la portada: sospechosos dibujados a mano, ninguno es una persona real.
+const I = '#11152e';
+const eyes = { calm: `<circle cx="-15" cy="0" r="5"/><circle cx="15" cy="0" r="5"/>`, side: `<g fill="#fff"><circle cx="-15" cy="0" r="10"/><circle cx="15" cy="0" r="10"/></g><circle cx="-10" cy="1" r="5"/><circle cx="20" cy="1" r="5"/>`,
+  shut: `<path d="M-23 0q8 8 16 0M7 0q8 8 16 0" fill="none" stroke="${I}" stroke-width="4" stroke-linecap="round"/>`, wide: `<g fill="#fff"><circle cx="-15" cy="-2" r="12"/><circle cx="15" cy="-2" r="12"/></g><circle cx="-15" cy="-2" r="4"/><circle cx="15" cy="-2" r="4"/>`,
+  specs: `<g fill="#fff" stroke="${I}" stroke-width="4"><circle cx="-16" cy="0" r="13"/><circle cx="16" cy="0" r="13"/></g><circle cx="-13" cy="0" r="4"/><circle cx="19" cy="0" r="4"/>` };
+const mouths = { grin: `<path d="M-17 23q17 20 34 0z" fill="#fff" stroke="${I}" stroke-width="4" stroke-linejoin="round"/>`, whistle: `<circle cx="8" cy="29" r="5"/>`, flat: `<path d="M-13 28h26" stroke="${I}" stroke-width="5" stroke-linecap="round"/>`, oh: `<ellipse cy="30" rx="9" ry="12"/>`, smirk: `<path d="M-12 28q16 7 27-7" fill="none" stroke="${I}" stroke-width="5" stroke-linecap="round"/>` };
+const hair = { curls: c => `<g fill="${c}">${[[-42, -22], [-34, -46], [-12, -58], [14, -58], [36, -44], [43, -20]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="20"/>`).join('')}</g>`, bob: c => `<path d="M-50 34C-66-40-40-70 0-70S66-40 50 34L36 34C44-10 26-30-6-34C-30-28-42-8-36 34Z" fill="${c}"/>`,
+  cap: c => `<path d="M-46-18C-46-74 46-74 46-18Z" fill="${c}"/><path d="M10-24h62q0 12-12 12H10Z" fill="${c}" stroke="${I}" stroke-width="3"/>`, bald: c => `<path d="M-46-6q-8 14 0 26M46-6q8 14 0 26" stroke="${c}" stroke-width="13" stroke-linecap="round" fill="none"/>`, tuft: c => `<path d="M-44-14C-50-60-16-66-20-84Q4-72 8-84Q18-64 42-52Q48-34 44-14Q20-36-10-34Q-34-32-44-14Z" fill="${c}"/>` };
+const CREW = [
+  { x: 92, top: 236, w: 100, skin: '#e9a878', shirt: '#ffffff', h: ['curls', '#3a1d12'], e: 'side', m: 'whistle' },
+  { x: 212, top: 160, w: 104, skin: '#8d5a3b', shirt: '#ff2e3e', h: ['bald', '#23150f'], e: 'specs', m: 'flat', beard: '#23150f' },
+  { x: 334, top: 300, w: 88, skin: '#f7cba4', shirt: '#7fd6ff', h: ['cap', '#ff2e3e'], e: 'wide', m: 'grin' },
+  { x: 450, top: 204, w: 100, skin: '#c98654', shirt: '#ffb3c7', h: ['bob', '#17131f'], e: 'shut', m: 'smirk' },
+  { x: 562, top: 250, w: 94, skin: '#fbd9ba', shirt: '#a7e08a', h: ['tuft', '#d9762b'], e: 'wide', m: 'oh' },
+];
+export const SPOTS = CREW.map(p => [p.x, p.top]);
+export const lineup = () => `<svg viewBox="0 0 650 600" role="img" aria-label="Cinco sospechosos contra una pared con marcas de altura"><rect width="650" height="600" fill="#dfe6f5"/>
+${[0, 1, 2, 3, 4, 5].map(i => `<path d="M0 ${70 + i * 78}H650" stroke="#9fb0d8" stroke-width="${i % 2 ? 2 : 5}"/>`).join('')}<g font-family="Anton,sans-serif" font-size="26" fill="#6478b0"><text x="10" y="62">2 m</text><text x="10" y="218">1,60</text><text x="10" y="374">1,20</text></g>
+${CREW.map((p, i) => `<g transform="translate(${p.x} ${p.top})" fill="${I}"><path d="M${-p.w / 2} 460V122Q${-p.w / 2} 66-14 62H14Q${p.w / 2} 66 ${p.w / 2} 122V460Z" fill="${p.shirt}" stroke="${I}" stroke-width="5"/><path d="M-15 40V68Q0 82 15 68V40Z" fill="${p.skin}"/><ellipse rx="45" ry="54" fill="${p.skin}" stroke="${I}" stroke-width="4"/>${p.beard ? `<path d="M-45 8C-42 78 42 78 45 8Q30 20 0 16Q-30 20-45 8Z" fill="${p.beard}"/><rect x="-17" y="22" width="34" height="13" rx="6" fill="${p.skin}"/>` : ''}${hair[p.h[0]](p.h[1])}${eyes[p.e]}<path d="M0 6q7 10-2 11" fill="none" stroke="${I}" stroke-width="3" stroke-linecap="round"/>${mouths[p.m]}
+<rect x="-44" y="118" width="88" height="54" rx="4" fill="#fff" stroke="${I}" stroke-width="5"/><text y="160" text-anchor="middle" font-family="Anton,sans-serif" font-size="38">${i + 1}</text><g fill="${p.skin}" stroke="${I}" stroke-width="4"><circle cx="-44" cy="150" r="13"/><circle cx="44" cy="150" r="13"/></g></g>`).join('')}</svg>`;
