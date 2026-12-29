@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>No te rías</title><meta name="theme-color" content="#ffcf1a">
+<meta name="description" content="Mirá pavadas sin sonreír. La cámara te vigila.">
+<meta property="og:title" content="No te rías"><meta property="og:description" content="La cámara te vigila: si sonreís, perdés. ¿Cuánto aguantás?">
+<meta property="og:image" content="https://pelapascual.github.io/cara-a-cara/no-te-rias/tapa.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23fff' stroke='%23d92b1f' stroke-width='5'/%3E%3Cpath d='M10 20h12M11 12h2M19 12h2' stroke='%2317130a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Barlow:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css"></head><body><main>
+
+<section id="home">
+  <svg id="logo" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="118" fill="#fff"/><circle cx="112" cy="124" r="13"/><circle cx="188" cy="124" r="13"/><path id="labio" d="M96 190Q150 190 204 190" fill="none" stroke="#17130a" stroke-width="13" stroke-linecap="round"/><path id="cejas" d="M88 96L128 104M212 96L172 104" stroke="#17130a" stroke-width="11" stroke-linecap="round"/><circle cx="150" cy="150" r="126" fill="none" stroke="#d92b1f" stroke-width="28"/><path id="barra" d="M61 61L239 239" stroke="#d92b1f" stroke-width="26"/></svg>
+  <h1>No te rías</h1>
+  <p id="dare" hidden></p>
+  <p class="lead">Vas a ver pavadas. La cámara te mira la boca. Si sonreís, perdés.</p>
+  <button id="go">Aceptar el desafío</button>
+  <div id="load" hidden><i></i></div>
+  <p id="info" role="status">Subí el volumen. El video no sale de tu dispositivo.</p>
+  <button id="mute" class="soft" aria-pressed="false">Jugar sin sonido</button>
+</section>
+
+<section id="play" hidden>
+  <div class="hud"><b id="time">0,0</b><span id="meta"></span></div>
+  <div id="stage"><canvas id="gl" width="640" height="640"></canvas><div id="art"></div><div id="over"><b id="big"></b><p id="sub" role="status"></p></div><div id="flash"></div></div>
+  <p id="say"></p>
+  <div class="watch"><video id="cam" playsinline muted></video><div class="risk"><span id="alert">Tu cara seria</span><div id="bar" role="img" aria-label="Medidor de sonrisa"><i></i></div></div></div>
+  <button id="quit" class="soft">Salir</button>
+</section>
+
+<section id="end" hidden>
+  <p id="verdict"></p>
+  <h2><span id="secs"></span> <small>segundos</small></h2>
+  <p id="killer" class="lead"></p>
+  <div id="strip"></div>
+  <p id="rank"></p>
+  <button id="share">Desafiar por WhatsApp</button>
+  <label class="check"><input id="withphoto" type="checkbox"> Incluir mis fotos en la imagen</label>
+  <div id="manual" hidden><img id="shotimg" alt="Imagen con tu resultado"><p>Guardá la imagen (mantenela apretada, o clic derecho) y sumala al mensaje.</p><a id="wa" class="btn" target="_blank" rel="noopener">Abrir WhatsApp</a></div>
+  <button id="again" class="alt">Otra vez</button>
+</section>
+</main>
+<footer><b>BY PELA PASCUAL</b><details><summary>Créditos de las fotos</summary><p id="credits"></p></details></footer>
+<script type="module" src="juego.js"></script></body></html>

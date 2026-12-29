@@ -28,3 +28,11 @@ Juego para juntadas, en `quien-es-mas/`: sacan una foto grupal, aparece una preg
 - `cards.js`: las preguntas, las condenas y el sorteo. El azar es parejo; la cara solo se usa para saber dónde está cada persona. Las preguntas completan «¿Quién es más de…?».
 - `find.js`: busca todas las caras de la foto. `detector.js` usa los mismos archivos de `vision/`.
 - `share.js`: la imagen de cada culpable y el prontuario final. `lineup.js`: el dibujo de la portada.
+
+## No te rías
+
+En `no-te-rias/`: aparecen pavadas y la cámara te elimina si sonreís. Se juega en https://pelapascual.github.io/cara-a-cara/no-te-rias/
+
+- `gags.js`: las pavadas (fotos de `fotos/` animadas, dibujos propios y tu cara deformada). Para sumar una, agregala ahí.
+- `cara.js`: cómo se decide que te reíste (se compara con tu cara seria del comienzo). `deforma.js`: animación de fotos y cara. `sonido.js`: voces del navegador y efectos sintetizados.
+- `compartir.js`: la imagen y el desafío. El link `?reto=23.4&con=camello&s=77` muestra los segundos a superar y repite el mismo orden.
