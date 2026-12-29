@@ -14,8 +14,8 @@ async function faceImage(face, size) {
 
 export async function resultImage(rounds, avg, verdict) {
   const title = '"Lilita One", sans-serif', body = 'Rubik, sans-serif';
-  await Promise.allSettled([document.fonts.load('80px "Lilita One"'), document.fonts.load('500 40px Rubik')]);
-  const W = 1080, S = 208, gap = 12, strip = rounds.length * (S + gap) + 36, H = 564 + strip, c = document.createElement('canvas'), g = c.getContext('2d'); c.width = W; c.height = H;
+  await Promise.allSettled([document.fonts.load('80px "Lilita One"'), document.fonts.load('500 40px Rubik'), document.fonts.load('700 28px Rubik')]);
+  const W = 1080, S = 208, gap = 12, strip = rounds.length * (S + gap) + 36, H = 604 + strip, c = document.createElement('canvas'), g = c.getContext('2d'); c.width = W; c.height = H;
   const text = (t, y, font, color, x = W / 2) => { g.font = font; g.fillStyle = color; g.fillText(t, x, y); };
   g.fillStyle = '#e8323c'; g.fillRect(0, 0, W, H); g.textAlign = 'center'; g.textBaseline = 'middle';
   text('Cara a cara', 78, `64px ${title}`, '#fff4e0');
@@ -31,8 +31,9 @@ export async function resultImage(rounds, avg, verdict) {
     g.drawImage(p, (p.width - s) / 2, (p.height - s) / 2, s, s, x + S + gap, y, S, S);
     text(r.score, y + S / 2, `96px ${title}`, '#241018', x + 2 * S + gap + 122);
   }
-  text('¿Me ganás?', H - 136, `68px ${title}`, '#ffc928');
-  text('pelapascual.github.io/cara-a-cara', H - 68, `500 38px ${body}`, '#fff4e0');
+  text('¿Me ganás?', H - 176, `68px ${title}`, '#ffc928');
+  text('pelapascual.github.io/cara-a-cara', H - 108, `500 38px ${body}`, '#fff4e0');
+  text('BY PELA PASCUAL', H - 62, `700 28px ${body}`, '#fff4e0');
   if (rounds.some(r => r.face.by)) text('Fotos con licencia CC BY 2.0. Autores en la página del juego.', H - 24, `400 24px ${body}`, '#fff4e0');
   const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .9));
   return new File([blob], 'cara-a-cara.jpg', { type: 'image/jpeg' });

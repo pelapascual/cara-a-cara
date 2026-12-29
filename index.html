@@ -12,7 +12,8 @@ html,body{height:100%}
 body{margin:0;color-scheme:light;background:var(--red);color:var(--cream);font:500 16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
 h1,h2,.big{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 p{margin:0}
-main{min-height:100dvh;display:grid}
+main{min-height:100dvh;display:grid;grid-template-rows:1fr auto}
+footer{text-align:center;font-size:13px;font-weight:700;line-height:18px;padding:4px 16px 10px}
 section{width:100%;max-width:1040px;margin:auto;padding:16px;display:grid;gap:14px}
 button,.btn{font:400 21px/1.1 "Lilita One",Rubik,sans-serif;min-height:54px;padding:12px 26px;border:0;border-radius:16px;background:var(--sun);color:var(--ink);box-shadow:0 5px 0 var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 button:active,.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
@@ -34,7 +35,7 @@ svg{display:block;width:100%;height:100%}
 #mine{display:grid;gap:14px;justify-items:center}
 details{font-size:14px;max-width:46ch}summary{cursor:pointer;min-height:44px;display:grid;align-content:center}details ul{padding:0;list-style:none;margin:8px 0}a{color:inherit}a.btn{color:var(--ink)}
 /* ronda */
-#play{height:100dvh;max-height:1000px;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:12px 14px}
+#play{height:calc(100dvh - 32px);max-height:1000px;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:12px 14px}
 #top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:30px}
 #name{font-size:clamp(20px,5.6vw,30px)}
 #round{font-size:15px;white-space:nowrap}
@@ -114,4 +115,5 @@ button.alt{background:var(--cream)}button:disabled{opacity:.6}a.btn{text-decorat
     <button id="quit" class="soft">Volver al inicio</button>
   </div>
 </section>
+<footer>BY PELA PASCUAL</footer>
 </main><script type="module" src="game.js"></script></body></html>
