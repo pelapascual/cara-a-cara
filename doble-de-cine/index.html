@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Doble de cine</title>
+<meta name="claude:search" content="Juego para saber a qué personaje te parecés. La persona se saca una foto o elige una, el juego mide los rasgos de la cara y la convierte en un afiche dibujado de uno de 24 personajes: clásicos como Drácula, Medusa o Don Quijote, y papeles típicos de la tele como la villana de la novela. Tiene un control para comparar la foto con el dibujo. Colores de cartel de cine: verde petróleo, coral y crema. También: test de qué personaje sos, look-alike, face to cartoon.">
+<meta property="og:title" content="Doble de cine"><meta property="og:description" content="Sacate una foto y mirá en qué personaje te convertís.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b5d5b;--deep:#074443;--ink:#1a1423;--cream:#fff2d8;--coral:#ff6a4d;--bulb:#ffe08a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--cream);font:500 16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,b{font-family:"Bowlby One",Figtree,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+main{min-height:100dvh;display:grid}
+section{width:100%;max-width:1040px;margin:auto;padding:16px;display:grid;gap:16px;justify-items:center;text-align:center}
+button,.btn{position:relative;font:400 18px/1.2 "Bowlby One",Figtree,sans-serif;min-height:54px;padding:12px 24px;border:0;border-radius:12px;background:var(--coral);color:var(--ink);box-shadow:0 5px 0 var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+button:active,.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible,.btn:focus-within,a:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.alt{background:var(--cream)}button:disabled{opacity:.6}
+.soft{background:none;color:var(--cream);box-shadow:none;font:500 16px Figtree,sans-serif;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:8px}
+.btn input{position:absolute;opacity:0;width:1px;height:1px}
+.note{font-size:15px;max-width:44ch}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+/* marquesina con lamparitas */
+.sign{background:var(--coral);padding:9px;border-radius:20px;box-shadow:0 9px 0 var(--deep);width:min(100%,calc((100dvh - 330px)*.72),440px);min-width:min(100%,250px)}
+.sign>div{border:9px dotted var(--bulb);padding:7px;border-radius:14px}
+.stage{position:relative;aspect-ratio:600/760;overflow:hidden;border-radius:5px;background:var(--ink)}
+.stage>*{position:absolute;inset:0;width:100%;height:100%}
+svg{display:block;width:100%;height:100%}
+#home h1{font-size:clamp(38px,10.5vw,68px)}
+#load{width:min(100%,300px);height:10px;border-radius:9px;background:var(--deep);overflow:hidden}#load i{display:block;height:100%;width:0;background:var(--bulb)}
+#cam{object-fit:cover;transform:scaleX(-1)}#guide{pointer-events:none}
+#count{display:grid;place-content:center;font:400 130px "Bowlby One",sans-serif;color:#fff;-webkit-text-stroke:14px var(--ink);paint-order:stroke fill;pointer-events:none}
+#msg{min-height:24px}
+/* resultado */
+#art{clip-path:inset(0 0 0 var(--cut,0%))}
+#edge{left:var(--cut,0%);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+#wipe{opacity:0;margin:0;cursor:ew-resize;touch-action:pan-y}
+#wipe:focus-visible~#edge{width:10px;background:var(--bulb)}
+#who{font-size:clamp(28px,7.6vw,46px)}
+#pct{font-size:18px;font-weight:700}#say{font-size:18px;max-width:34ch}
+#why,#tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#why li{background:var(--deep);border-radius:9px;padding:6px 12px}
+fieldset{border:0;margin:0;padding:0}legend{padding:0 0 8px;width:100%}
+#tags label{position:relative}#tags input{position:absolute;opacity:0;inset:0}#tags span{display:grid;place-content:center;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--cream)}
+#tags :checked+span{background:var(--cream);color:var(--ink)}#tags :focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+#others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(100%,400px)}
+#others button{display:grid;gap:6px;padding:0;background:none;color:var(--cream);box-shadow:none;font:500 14px/1.25 Figtree,sans-serif;align-content:start;justify-items:stretch}
+#others div{aspect-ratio:600/760;border-radius:8px;overflow:hidden;border:4px solid var(--cream)}#others [aria-pressed=true] div{border-color:var(--coral)}
+#manual{display:grid;gap:12px;justify-items:center}#manual img{width:170px;border-radius:8px}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.check input{width:22px;height:22px;accent-color:var(--coral)}
+@media(min-width:760px){
+#home,#end{grid-template-columns:minmax(0,440px) minmax(0,1fr);column-gap:52px;text-align:left;justify-items:start;align-items:center}
+.sign{width:min(100%,calc((100dvh - 80px)*.72))}#shoot .sign{width:min(440px,calc((100dvh - 250px)*.72))}#home .side,#end .side{display:grid;gap:18px;justify-items:start}
+#home .sign,#end .sign{justify-self:center}#end{align-items:start}#end .sign{position:sticky;top:16px}.side .row,.side #why,.side #tags{justify-content:flex-start}.soft{padding-left:0}#manual{justify-items:start}}
+@media(max-width:759px){.side{display:grid;gap:16px;justify-items:center;width:100%}#home h1{order:-1}}
+</style></head><body><main>
+
+<section id="home">
+  <div class="sign"><div><div class="stage" id="poster"></div></div></div>
+  <div class="side">
+    <h1>Doble de cine</h1>
+    <p id="dare" class="note" hidden></p>
+    <p class="note">Sacate una foto y te convierto en el personaje de cine o tele que más se te parece. Son 24.</p>
+    <div class="row"><button id="go">Sacarme la foto</button><label class="btn alt">Elegir una foto<input id="file" type="file" accept="image/*"></label></div>
+    <div id="load" hidden><i></i></div>
+    <p class="note" id="info" role="status">La foto no se sube a ningún lado: se analiza acá, en tu dispositivo.</p>
+  </div>
+</section>
+
+<section id="shoot" hidden>
+  <h2>Poné tu mejor cara</h2>
+  <div class="sign"><div><div class="stage"><video id="cam" playsinline muted></video>
+    <svg id="guide" viewBox="0 0 600 760" aria-hidden="true"><path fill-rule="evenodd" fill="#1a1423" opacity=".5" d="M0 0H600V760H0ZM300 170C190 170 150 270 156 390C162 510 230 610 300 610C370 610 438 510 444 390C450 270 410 170 300 170Z"/></svg>
+    <span id="count" aria-hidden="true"></span></div></div></div>
+  <p id="msg" role="status">Mirá de frente. El gesto también cuenta.</p>
+  <div class="row"><button id="snap">¡Foto!</button><button id="back" class="soft">Volver</button></div>
+</section>
+
+<section id="end" hidden>
+  <div class="sign"><div><div class="stage"><canvas id="photo"></canvas><div id="art"></div><input id="wipe" type="range" min="0" max="100" value="0" aria-label="Comparar tu foto con el dibujo"><span id="edge"></span></div></div></div>
+  <div class="side">
+    <div><p id="lead">Sos</p><h2 id="who"></h2><p id="from"></p></div>
+    <p id="say"></p>
+    <p id="pct"></p>
+    <ul id="why"></ul>
+    <p class="note">Deslizá el dedo sobre el afiche para ver tu foto.</p>
+    <div class="row"><button id="share">Compartir mi afiche</button><button id="again" class="alt">Otra foto</button></div>
+    <label class="check"><input id="withphoto" type="checkbox"> Incluir mi foto al compartir</label>
+    <div id="manual" hidden><img id="shotimg" alt="Tu afiche"><p class="note">Guardá la imagen (mantenela apretada, o clic derecho) y sumala al mensaje.</p><a id="wa" class="btn alt" target="_blank" rel="noopener">Mandar por WhatsApp</a></div>
+    <fieldset><legend>¿Tenés algo de esto? Marcalo y afino el parecido</legend><div id="tags"></div></fieldset>
+    <p>Tus tres parecidos. Tocá para cambiar.</p>
+    <div id="others"></div>
+  </div>
+</section>
+</main><script type="module" src="game.js"></script></body></html>
