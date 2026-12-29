@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cara a cara</title>
+<meta name="claude:search" content="Juego de imitar caras con la cámara. Aparece una cara dibujada haciendo un gesto, la persona la copia frente a la cámara o con una selfie, y recibe un puntaje de 0 a 100 según el parecido. Son cinco rondas y al final sale una tira de fotos como de cabina. Colores fuertes, rojo y crema, con personajes de historieta y del cine clásico, como Drácula, Frankenstein o Sherlock Holmes. También: face mimic game, copy the expression.">
+<meta property="og:title" content="Cara a cara"><meta property="og:description" content="Aparece una cara, la imitás con la cámara y te digo cuánto se parece.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e8323c;--deep:#b81d2c;--ink:#241018;--cream:#fff4e0;--sun:#ffc928}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--red);color:var(--cream);font:500 16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+main{min-height:100dvh;display:grid}
+section{width:100%;max-width:1040px;margin:auto;padding:16px;display:grid;gap:14px}
+button,.btn{font:400 21px/1.1 "Lilita One",Rubik,sans-serif;min-height:54px;padding:12px 26px;border:0;border-radius:16px;background:var(--sun);color:var(--ink);box-shadow:0 5px 0 var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+button:active,.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible,.btn:focus-within{outline:4px solid #fff;outline-offset:3px}
+button.soft{background:none;color:var(--cream);box-shadow:none;font:500 16px Rubik,sans-serif;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:8px}
+.btn input{position:absolute;opacity:0;width:1px;height:1px}
+.note{font-size:15px;max-width:46ch}
+/* inicio */
+#home{text-align:center;justify-items:center;gap:18px}
+#home h1{font-size:clamp(46px,13vw,84px)}
+#wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(100%,430px);background:var(--ink);padding:10px;border-radius:24px}
+#wall div{aspect-ratio:1;border-radius:14px;overflow:hidden}
+svg{display:block;width:100%;height:100%}
+#load{width:min(100%,300px);height:10px;border-radius:9px;background:var(--deep);overflow:hidden}
+#load i{display:block;height:100%;width:0;background:var(--cream)}
+#sets{border:0;padding:0;margin:0;display:flex;gap:6px}#sets legend{padding:0 0 8px;width:100%}
+#sets label{position:relative}#sets input{position:absolute;opacity:0;inset:0}#sets span{display:grid;place-content:center;min-height:44px;padding:0 18px;border-radius:13px;background:var(--deep)}
+#sets :checked+span{background:var(--cream);color:var(--ink)}#sets :focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+/* ronda */
+#play{height:100dvh;max-height:1000px;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;padding:12px 14px}
+#top{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:30px}
+#name{font-size:clamp(20px,5.6vw,30px)}
+#round{font-size:15px;white-space:nowrap}
+#duo{display:grid;gap:10px;grid-template-rows:repeat(2,minmax(0,1fr));min-height:0}
+.pane{position:relative;border-radius:22px;overflow:hidden;background:var(--ink);border:5px solid var(--ink)}
+.pane video,.pane canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+video{transform:scaleX(-1)}
+#msg{position:absolute;inset:auto 10px 10px;text-align:center;background:var(--ink);color:var(--cream);border-radius:12px;padding:8px 12px;font-size:15px}
+#count{position:absolute;top:8px;right:14px;font-size:64px;color:#fff;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill}
+#live{position:absolute;top:10px;left:10px;font-size:13px;background:var(--ink);padding:3px 10px;border-radius:9px}
+#shot{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;padding:16px;text-align:center}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#flash.go{animation:f .5s ease-out}@keyframes f{from{opacity:1}}
+#foot{min-height:84px;display:grid;align-content:center}
+#meter{display:grid;gap:6px}
+#bar{height:26px;border-radius:13px;background:var(--deep);border:4px solid var(--ink);overflow:hidden}
+#bar i{display:block;height:100%;width:100%;background:var(--sun);transform-origin:left;transform:scaleX(0)}
+#res{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+#pts{font-size:66px;min-width:1.65em;color:var(--sun);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-align:center}
+#verdict{font-size:21px}#hint{font-size:15px}
+/* final */
+#end{justify-items:center;text-align:center}
+#end h2{font-size:clamp(30px,8vw,46px)}
+#strip{background:var(--cream);color:var(--ink);padding:12px;border-radius:6px;display:grid;gap:8px;width:min(100%,370px);transform:rotate(-1.2deg);box-shadow:0 12px 0 var(--deep)}
+.row{display:grid;grid-template-columns:1fr 1fr 62px;gap:8px;align-items:center}
+.row>div{aspect-ratio:1;overflow:hidden}.row canvas{display:block;width:100%;height:100%;object-fit:cover}
+.row b{font:400 32px "Lilita One",Rubik,sans-serif}
+@media(min-width:760px){#duo{grid-template:minmax(0,1fr)/1fr 1fr}#play{max-height:700px}
+#home{grid-template-columns:1fr 1.05fr;text-align:left;justify-items:start;align-items:center;column-gap:44px}#wall{grid-row:1/9;grid-column:2;width:100%}
+#home .soft{padding-left:0}#end{align-content:center;grid-template-columns:auto 1fr;text-align:left;justify-items:start;align-items:center;column-gap:60px}#total{align-self:end}#quit{align-self:start;padding-left:0}#strip{grid-row:1/5;width:370px}}
+@media(max-width:370px){#res{grid-template-columns:auto minmax(0,1fr)}#res button{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){#flash.go{animation:none}}
+</style></head><body><main>
+
+<section id="home">
+  <h1>Cara a cara</h1>
+  <div id="wall"></div>
+  <p class="note">Aparece una cara, la imitás y te digo cuánto se parece. Son 5 rondas.</p>
+  <fieldset id="sets"><legend>¿A quién imitás?</legend>
+    <label><input type="radio" name="set" id="s1" value="cine" checked><span>Cine</span></label><label><input type="radio" name="set" id="s2" value="barrio"><span>Barrio</span></label><label><input type="radio" name="set" id="s3" value="todo"><span>Todos</span></label></fieldset>
+  <button id="go">Jugar con la cámara</button>
+  <button id="photo" class="soft">Jugar sacando fotos</button>
+  <p class="note" id="info" role="status">Tu cara no se guarda ni se manda a ningún lado: se analiza acá, en tu dispositivo.</p>
+  <div id="load" hidden><i></i></div>
+</section>
+
+<section id="play" hidden>
+  <div id="top"><h2 id="name"></h2><span id="round"></span></div>
+  <div id="duo">
+    <div class="pane" id="target"></div>
+    <div class="pane"><video id="cam" playsinline muted></video><canvas id="still" hidden></canvas>
+      <span id="live" hidden>Cámara en vivo</span>
+      <div id="shot" hidden><p id="shotmsg">Copiá la cara y sacate la foto</p><label class="btn">Sacar foto<input id="file" type="file" accept="image/*" capture="user"></label></div>
+      <span id="count" class="big" aria-hidden="true"></span><p id="msg" role="status" hidden></p><div id="flash"></div></div>
+  </div>
+  <div id="foot">
+    <div id="meter"><span>Parecido</span><div id="bar"><i></i></div></div>
+    <div id="res" hidden><div id="pts" class="big"></div><div><p id="verdict" class="big"></p><p id="hint"></p></div><button id="next">Seguir</button></div>
+  </div>
+</section>
+
+<section id="end" hidden>
+  <div id="strip"></div>
+  <h2 id="total"></h2>
+  <p id="record"></p>
+  <button id="again">Jugar otra vez</button>
+  <button id="quit" class="soft">Volver al inicio</button>
+</section>
+</main><script type="module" src="game.js"></script></body></html>

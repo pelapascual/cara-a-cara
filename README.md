@@ -1,0 +1,12 @@
+# Cara a cara
+
+Juego web: aparece una cara, la imitás con la cámara y te da un puntaje de 0 a 100.
+
+Se juega en https://pelapascual.github.io/cara-a-cara/
+
+- `index.html` y `game.js`: pantallas, cámara y rondas.
+- `faces.js`: los personajes y sus gestos. Para sumar uno, agregalo en `SKINS` y en `FACES`.
+- `score.js`: cómo se mide el parecido.
+- `vision/`: MediaPipe Face Landmarker (Google, licencia Apache 2.0).
+
+La cara se analiza en el dispositivo; no se envía a ningún servidor. No hace falta compilar nada. Para probarlo en tu compu: `python3 -m http.server`.
