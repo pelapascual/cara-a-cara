@@ -44,3 +44,12 @@ En `actua-la-frase/`: te toca decir algo común con el estilo de un personaje y 
 - `roles.js`: las frases, los papeles y qué se le pide a cada uno. `judge.js`: el puntaje. `voice.js`: cómo se mide la voz.
 - `props.js`: el vestuario. `stage.js`: lo que se ve en el video. `sound.js`: música y efectos, hechos con código.
 - El link `?e=villano.sal&reto=72` abre la misma escena con un puntaje a superar. No se verifica que la persona diga la frase exacta.
+
+## ¡No tires la uva!
+
+En `no-tires-la-uva/`: llevás cajones de uva en tractor hasta la bodega antes de que se haga de noche. Sin cámara. Se juega en https://pelapascual.github.io/cara-a-cara/no-tires-la-uva/
+
+- `fisica.js`: los tres tractores (velocidad, fuerza, peso), el acoplado, los cajones, el tiempo y el puntaje. `camino.js`: lomas, acequias y bodegas; con la misma semilla sale el mismo camino.
+- `dibujo.js`: paisaje y tractores, dibujos propios. `sonido.js`: motor y efectos hechos con código. `juego.js`: pantallas y pedales.
+- `compartir.js`: la imagen y el desafío. El link `?reto=41&t=tk4&c=123` repite tractor y camino.
+- `planck.js`: motor de física Planck.js, licencia MIT.

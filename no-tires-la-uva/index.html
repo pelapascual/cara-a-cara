@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>¡No tires la uva!</title>
+<meta name="description" content="Manejá el tractor por la finca y llegá a la bodega con los cajones de uva arriba.">
+<meta property="og:title" content="¡No tires la uva!"><meta property="og:description" content="Manejá el tractor por la finca y llegá a la bodega antes de que se haga de noche. Si saltás, se cae.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://pelapascual.github.io/cara-a-cara/no-tires-la-uva/">
+<meta property="og:image" content="https://pelapascual.github.io/cara-a-cara/no-tires-la-uva/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b1524">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Bevan&display=swap" rel="stylesheet">
+<style>
+:root{--tinta:#2b1524;--crema:#fff1d6;--oro:#f2b632;--uva:#6d2a6b;--rojo:#c2452d}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{margin:0;color-scheme:light;background:var(--tinta);color:var(--crema);font:500 16px/1.4 Archivo,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+h1,h2{font:400 1em/1.02 Bevan,Georgia,serif;margin:0;text-wrap:balance}p{margin:0}
+#juego{position:fixed;inset:0;height:100dvh}
+#lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button,.boton{font:400 20px/1.1 Bevan,Georgia,serif;min-height:56px;padding:12px 26px;border:0;border-radius:10px;background:var(--oro);color:var(--tinta);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;touch-action:manipulation}
+button:active,.boton:active{filter:brightness(.88)}button:focus-visible,.boton:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.claro{background:var(--crema)}
+.suave{background:none;color:inherit;font:700 16px Archivo,sans-serif;min-height:44px;padding:8px 14px;text-decoration:underline;text-underline-offset:4px}
+.firma{font-weight:700;font-size:13px;letter-spacing:.08em}
+#inicio{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;text-align:center;pointer-events:none}#inicio>*{pointer-events:auto}
+#inicio h1{font-size:clamp(40px,min(13vw,9.5dvh),92px);color:var(--crema);padding:max(20px,env(safe-area-inset-top)) 12px 0;-webkit-text-stroke:.16em var(--tinta);paint-order:stroke fill}
+#reto{display:inline-block;margin-top:12px;background:var(--uva);font-weight:700;font-size:17px;padding:8px 14px;border-radius:8px;max-width:92%}
+.panel{background:var(--tinta);padding:14px 16px max(12px,env(safe-area-inset-bottom));display:grid;gap:10px;justify-items:center}
+#elegir{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,460px);border:0;margin:0;padding:0}
+#elegir label{cursor:pointer;display:block;border:3px solid #5b3a50;border-radius:10px;padding:8px 4px;line-height:1.2;font-size:14px}#elegir b{display:block;font:400 21px/1.1 Bevan,Georgia,serif}
+#elegir input{position:absolute;opacity:0;pointer-events:none}#elegir label:has(:checked){background:var(--crema);color:var(--tinta);border-color:var(--crema)}#elegir label:has(:focus-visible){outline:4px solid #fff;outline-offset:2px}
+#dato{font-size:16px;min-height:1.4em}
+#marcador{position:absolute;inset:max(10px,env(safe-area-inset-top)) 12px auto;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:8px}
+#marcador>div{background:var(--tinta);border-radius:10px;padding:7px 12px;font-weight:700;font-size:14px;line-height:1.15}#marcador b{font:400 26px/1 Bevan,Georgia,serif;display:block;font-variant-numeric:tabular-nums}
+#tiempo.poco{background:var(--rojo)}
+#marcador button{pointer-events:auto;min-height:44px;padding:6px 12px;font:700 14px Archivo,sans-serif;background:var(--tinta);color:var(--crema)}
+#aviso{position:absolute;left:12px;right:12px;top:21%;margin:auto;width:fit-content;max-width:94%;text-align:center;font:400 clamp(24px,7vw,40px)/1.1 Bevan,Georgia,serif;color:var(--crema);-webkit-text-stroke:.18em var(--tinta);paint-order:stroke fill;pointer-events:none}
+#pedales{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;gap:12px;padding:0 14px max(16px,env(safe-area-inset-bottom));pointer-events:none}
+#pedales button{pointer-events:auto;touch-action:none;height:clamp(76px,15dvh,120px);flex:0 1 200px;font-size:clamp(16px,4.6vw,21px);padding:8px;border-radius:14px;background:#2b1524d9;color:var(--crema);border:3px solid var(--crema)}#pedales #gas{background:#f2b632e8;color:var(--tinta);border-color:var(--tinta)}#pedales .on{transform:translateY(5px) scale(.97);filter:brightness(.85)}
+#final{position:absolute;inset:0;overflow:auto;background:#2b1524f2;padding:max(18px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:11px;text-align:center}
+#final>:first-child{margin-top:auto}#final>:last-child{margin-bottom:auto}#final>*{flex:none}
+#motivo{font-weight:700;font-size:17px}#cuenta{font-size:clamp(38px,12vw,64px);color:var(--oro)}#titulo{font:400 23px/1.15 Bevan,Georgia,serif}#duelo{font-weight:700;font-size:18px;background:var(--uva);padding:8px 14px;border-radius:8px}
+#foto{width:auto;height:min(40dvh,400px);max-width:100%;border-radius:8px}
+.fila{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#mano{display:grid;gap:10px;justify-items:center;max-width:38ch}
+#pausa{position:absolute;inset:0;background:#2b1524cc;display:grid;place-content:center;justify-items:center;gap:16px;font-size:36px}
+@media (max-height:480px){#inicio h1{font-size:34px;padding-top:8px}.panel{padding:8px 12px;gap:5px}#elegir label{padding:4px}#elegir b{font-size:17px}.panel button{min-height:44px;padding:6px 24px}#reto{margin-top:4px;font-size:15px;padding:4px 10px}}
+</style></head><body><main id="juego">
+<canvas id="lienzo" role="img" aria-label="Un tractor azul lleva cajones de uva por un camino de finca, con la cordillera atrás"></canvas>
+
+<section id="inicio">
+  <div><h1>¡No tires la uva!</h1><p id="reto" hidden></p></div>
+  <div class="panel">
+    <fieldset id="elegir" aria-label="Elegí el tractor"></fieldset>
+    <p id="dato"></p>
+    <button id="jugar">Arrancar</button>
+    <p class="firma">BY PELA PASCUAL</p>
+  </div>
+</section>
+
+<div id="marcador" hidden><div>Entregados<b id="hechos">0</b></div><button id="sonido"></button><div id="tiempo">Noche en<b id="seg">0</b></div></div>
+<p id="aviso" role="status" hidden></p>
+<div id="pedales" hidden><button id="freno">Freno</button><button id="gas">Acelerar</button></div>
+<div id="pausa" hidden><h2>Pausa</h2><button id="seguir">Seguir</button></div>
+
+<section id="final" hidden>
+  <p id="motivo"></p><h2 id="cuenta"></h2><p id="titulo"></p><p id="duelo" hidden></p>
+  <img id="foto" alt="Imagen con tu resultado para compartir">
+  <div class="fila"><button id="compartir">Desafiar por WhatsApp</button><button id="otra" class="claro">Otra vez</button></div>
+  <div id="mano" hidden><p>Guardá la imagen (mantenela apretada, o clic derecho) y sumala al mensaje.</p><a id="wa" class="boton claro" target="_blank" rel="noopener">Abrir WhatsApp</a></div>
+  <button id="volver" class="suave">Cambiar de tractor</button>
+  <p class="firma">BY PELA PASCUAL</p>
+</section>
+</main><script type="module" src="juego.js"></script></body></html>
