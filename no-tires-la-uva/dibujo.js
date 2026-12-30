@@ -1,5 +1,6 @@
 // Todo lo que se ve: cordillera, viñedo, tractores y cajones. Dibujos propios, hechos con código.
 import { azar } from './camino.js';
+import { placa } from './marca.js';
 const C = { tinta: '#2b1524', azul: '#1f5fae', azulOsc: '#163f7a', azulCl: '#4b8ad6', oro: '#f2b632', crema: '#fff1d6', madera: '#b9763f', maderaOsc: '#7e4a26', uva: '#6d2a6b', uva2: '#8d3c86', verde: '#6f8a34', rojo: '#c2452d' };
 const mezcla = (a, b, t) => { const h = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)), p = h(a), q = h(b); return `rgb(${p.map((v, i) => Math.round(v + (q[i] - v) * t)).join()})`; };
 const CIELO = [['#5fb2d8', '#fbe3b0'], ['#e98a4e', '#ffd27d'], ['#5a2a5e', '#e8674a'], ['#1c1838', '#54305f']];
@@ -82,6 +83,7 @@ function bodega(g, x, y, llego, n2) {
   g.fillStyle = C.tinta; g.beginPath(); g.moveTo(3.9, 0); g.lineTo(3.9, 1.4); g.arc(4.9, 1.4, 1, Math.PI, 0, true); g.lineTo(5.9, 0); g.fill(); for (const [a, b] of [[1, .42], [1.9, .42], [1.45, 1.17]]) { disco(g, a, b, .42, C.maderaOsc); disco(g, a, b, .32, C.madera); }
   for (const s of [-.6, 7.2]) { g.fillStyle = C.maderaOsc; g.fillRect(s - .12, 0, .24, 5.3); } caja(g, -1.2, 5, 9, 1, .12, llego ? C.verde : C.tinta); g.save(); g.translate(3.3, 5.48); g.scale(.035, -.035); g.font = '20px Bevan, Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = C.crema; g.fillText(llego ? 'ENTREGADO' : 'BODEGA', 0, 0); g.restore(); g.restore();
 }
+function cartel(g, x, y) { g.save(); g.translate(x, y); g.fillStyle = C.maderaOsc; g.fillRect(-1.9, -.2, .2, 5.2); g.fillRect(1.7, -.2, .2, 5.2); caja(g, -2.7, 3.75, 5.4, 1.5, .12, C.tinta); g.scale(.01, -.01); placa(g, -260, -515, 520, 130); g.restore(); }
 export function suelo(g, camino, a, b, abajo, n2) {
   const pts = []; for (let x = a; x <= b + .2; x += .2) pts.push([x, camino.altura(x)]); const capa = (d, c) => { g.fillStyle = c; linea(g, [[a, abajo], ...pts.map(([x, y]) => [x, y - d]), [b, abajo]], 1); g.fill(); };
   capa(0, mezcla('#d99a55', '#4a2a48', n2)); capa(.16, mezcla('#a8623a', '#351a38', n2)); capa(1, mezcla('#8b4a30', '#2a142e', n2)); capa(2.2, mezcla('#6e3728', '#200f25', n2));
@@ -91,7 +93,7 @@ export function escena(g, m, vista, W, H, noche, extra) {
   const { cx, cy, esc } = vista, n2 = Math.min(.8, noche * .85), A = vista.pose; g.setTransform(vista.dpr, 0, 0, vista.dpr, 0, 0);
   fondo(g, W, H, cx, noche, vista.piso - esc * .6 + Math.max(-1, Math.min(1, cy * .12)) * esc);
   g.save(); g.translate(vista.ancla, vista.piso); g.scale(esc, -esc); g.translate(-cx, -cy); const a = cx - vista.ancla / esc - 1, b = a + W / esc + 2, c = m.camino;
-  c.bodegas.forEach((x, i) => { if (x > a - 9 && x < b + 3) bodega(g, x - 3, c.altura(x), i < m.tramo, n2); }); vinas(g, c, a - 2, b, n2); suelo(g, c, a, b, cy - 14, n2);
+  c.bodegas.forEach((x, i) => { if (x > a - 9 && x < b + 3) bodega(g, x - 3, c.altura(x), i < m.tramo, n2); }); vinas(g, c, a - 2, b, n2); c.tramos.forEach((t, i) => { for (const x of i ? [t.x0 + 30] : [12, t.x0 + 45]) if (x > a - 4 && x < b + 4) cartel(g, x, c.altura(x)); }); suelo(g, c, a, b, cy - 14, n2);
   const en = (body, f) => { const p = A(body); g.save(); g.translate(p.x, p.y); g.rotate(p.a); f(p); g.restore(); };
   for (const k of m.cajones) en(k.b, () => cajon(g, k.color)); en(m.acoplado, () => acoplado(g)); for (const e of m.ejes) en(e.b, p => { g.rotate(-p.a); rueda(g, e.r, p.a, C.crema); });
   en(m.tractor, () => cuerpo(g, m.tipo, extra.mov, extra.susto)); if (m.t.oruga) oruga(g, m.ruedas.map(r => ({ r: r.r, p: A(r.b) }))); else for (const r of [...m.ruedas].reverse()) en(r.b, p => { g.rotate(-p.a); rueda(g, r.r, p.a, C.oro); });

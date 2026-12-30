@@ -1,6 +1,7 @@
 // La imagen del resultado y el desafío. ?reto=41&t=tk4&c=123 repite el mismo camino con el mismo tractor.
 import { fondo, suelo, tractorCompleto, acopladoCompleto, C } from './dibujo.js';
 import { TRACTORES } from './fisica.js';
+import { placa } from './marca.js';
 import { Camino } from './camino.js';
 const LINK = 'https://pelapascual.github.io/cara-a-cara/no-tires-la-uva/';
 const plural = n => n === 1 ? '1 cajón' : `${n} cajones`;
@@ -13,9 +14,9 @@ export function paisaje(g, W, H, tipo, { piso, esc, x, noche = .3, carga = 12 })
   const base = Math.max(...t.ruedas.map(r => r[2] - r[1])); g.save(); g.translate(0, base); tractorCompleto(g, tipo, t); g.restore(); g.save(); g.translate(t.gancho - 2.55, 1.02); acopladoCompleto(g, carga); g.restore(); g.restore();
 }
 export async function imagen(n, titulo, tipo) {
-  await Promise.allSettled([document.fonts.load('80px Bevan')]); const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 1080; c.height = 1350;
-  paisaje(g, 1080, 1350, tipo, { piso: 1010, esc: 110, x: 750, noche: .42, carga: 12 });
+  await Promise.allSettled([document.fonts.load('80px Bevan'), document.fonts.load('700 80px Archivo')]); const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 1080; c.height = 1350;
+  paisaje(g, 1080, 1350, tipo, { piso: 1040, esc: 110, x: 750, noche: .42, carga: 12 });
   texto(g, '¡No tires la uva!', 540, 92, 84, 980, C.crema); texto(g, String(n), 540, 290, 250, 900, C.oro, .1); texto(g, n === 1 ? 'cajón entregado' : 'cajones entregados', 540, 440, 62, 940, C.crema); texto(g, titulo, 540, 524, 50, 940, C.oro);
-  texto(g, '¿Me ganás?', 540, 1140, 84, 900, C.oro); texto(g, 'pelapascual.github.io/cara-a-cara/no-tires-la-uva', 540, 1232, 34, 1000, C.crema, 0); texto(g, 'BY PELA PASCUAL', 540, 1300, 30, 900, C.crema, 0);
+  placa(g, 80, 580, 380, 88); texto(g, '¿Me ganás?', 540, 1150, 84, 900, C.oro); texto(g, 'pelapascual.github.io/cara-a-cara/no-tires-la-uva', 540, 1232, 34, 1000, C.crema, 0); texto(g, 'BY PELA PASCUAL', 540, 1300, 30, 900, C.crema, 0);
   const b = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .9)); return new File([b], 'no-tires-la-uva.jpg', { type: 'image/jpeg' });
 }

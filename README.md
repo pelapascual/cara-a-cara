@@ -52,4 +52,5 @@ En `no-tires-la-uva/`: llevás cajones de uva en tractor hasta la bodega antes d
 - `fisica.js`: los tres tractores (velocidad, fuerza, peso), el acoplado, los cajones, el tiempo y el puntaje. `camino.js`: lomas, acequias y bodegas; con la misma semilla sale el mismo camino.
 - `dibujo.js`: paisaje y tractores, dibujos propios. `sonido.js`: motor y efectos hechos con código. `juego.js`: pantallas y pedales.
 - `compartir.js`: la imagen y el desafío. El link `?reto=41&t=tk4&c=123` repite tractor y camino.
+- `marca.js`: el nombre o logo de la empresa en los carteles.
 - `planck.js`: motor de física Planck.js, licencia MIT.
